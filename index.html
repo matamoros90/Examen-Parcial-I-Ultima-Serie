@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Serie II - Figuras y Vector</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+  <div class="contenedor">
+    <h1>Serie II Menú</h1>
+
+    <!-- Menú de navegación -->
+    <div class="btn-row">
+      <button onclick="mostrarSeccion('cuadrado')">1) Cuadrado</button>
+      <button onclick="mostrarSeccion('rectangulo')">2) Rectángulo</button>
+      <button onclick="mostrarSeccion('triangulo')">3) Triángulo</button>
+      <button onclick="mostrarSeccion('esfera')">4) Esfera</button>
+      <button onclick="mostrarSeccion('vector')">5) Vector</button>
+    </div>
+
+    <!-- Sección Cuadrado -->
+    <div id="cuadrado" class="card" style="display:none;">
+      <h2>Cuadrado</h2>
+      <label>Lado</label>
+      <input id="ladoCuad" type="number" step="any" placeholder="Ej: 5"/>
+      <div class="btn-row">
+        <button onclick="calcCuadrado()">Calcular</button>
+      </div>
+      <div id="resCuad" class="res"></div>
+    </div>
+
+    <!-- Sección Rectángulo -->
+    <div id="rectangulo" class="card" style="display:none;">
+      <h2>Rectángulo</h2>
+      <label>Base</label>
+      <input id="baseRec" type="number" step="any" placeholder="Ej: 8"/>
+      <label>Altura</label>
+      <input id="altRec" type="number" step="any" placeholder="Ej: 3"/>
+      <div class="btn-row">
+        <button onclick="calcRectangulo()">Calcular</button>
+      </div>
+      <div id="resRec" class="res"></div>
+    </div>
+
+    <!-- Sección Triángulo -->
+    <div id="triangulo" class="card" style="display:none;">
+      <h2>Triángulo</h2>
+      <label>Base</label>
+      <input id="baseTri" type="number" step="any" placeholder="Ej: 10"/>
+      <label>Altura</label>
+      <input id="altTri" type="number" step="any" placeholder="Ej: 6"/>
+      <div class="btn-row">
+        <button onclick="calcTriangulo()">Calcular</button>
+      </div>
+      <div id="resTri" class="res"></div>
+    </div>
+
+    <!-- Sección Esfera -->
+    <div id="esfera" class="card" style="display:none;">
+      <h2>Esfera</h2>
+      <label>Radio</label>
+      <input id="radioEsf" type="number" step="any" placeholder="Ej: 4.5"/>
+      <div class="btn-row">
+        <button onclick="calcEsfera()">Calcular</button>
+      </div>
+      <div id="resEsf" class="res"></div>
+    </div>
+
+    <!-- Sección Vector -->
+    <div id="vector" class="card" style="display:none;">
+      <h2>Vector (10 números)</h2>
+      <p>Se pedirán 10 números por prompt y se mostrará el vector y su inverso.</p>
+      <div class="btn-row">
+        <button onclick="cargarVector()">Ingresar 10 números</button>
+      </div>
+      <div id="resVec" class="res"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+  <script>
+    function mostrarSeccion(id) {
+      // Ocultar todas
+      document.querySelectorAll('.card').forEach(sec => sec.style.display = "none");
+      // Mostrar la seleccionada
+      document.getElementById(id).style.display = "block";
+    }
+  </script>
+</body>
+</html>
